@@ -51,16 +51,16 @@ jobs:
 
     steps:
     - name: Checkout Source Code
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
 
     - name: Setup Java for Building the Package
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@v6
       with:
         java-version: ${{ inputs.java-version }}
         distribution: ${{ inputs.java-distribution }}
 
     - name: Cache Local Maven Repo
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.m2/repository
         key: ${{ runner.os }}-${{ inputs.java-distribution }}-${{ inputs.java-version }}-maven-${{ hashFiles('pom.xml') }}
@@ -71,7 +71,7 @@ jobs:
       # Save the generated Maven Artifacts, for later processing in other steps
     - name: Save Package as Artifact
       if: ${{ inputs.artifact-name != '' }}
-      uses: actions/upload-artifact@v5
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ inputs.artifact-name }}
         path: ${{ inputs.artifact-path }}
@@ -79,7 +79,7 @@ jobs:
     - name: Setup Java for Publishing the Package
       # Ensure, that only packages get pushed, that are derived from main or develop branch
       if: ${{ inputs.publish && github.ref_type == 'tag' }}
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@v6
       with:
         java-version: ${{ inputs.java-version }}
         distribution: ${{ inputs.java-distribution }}

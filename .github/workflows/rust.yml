@@ -68,7 +68,7 @@ jobs:
     runs-on: ${{ inputs.runs-on != '' && fromJSON(inputs.runs-on) || github.event.repository.private && fromJSON('["self-hosted","linux","x64"]') || 'ubuntu-22.04' }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Write deny.toml
         run: |
           if [[ -f "deny.toml" ]]; then
@@ -129,14 +129,14 @@ jobs:
         features: ${{ fromJSON(inputs.features) }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Download bins
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: binaries-amd64-${{ matrix.features }}
           path: artifacts/binaries-amd64/
       - name: Download tests
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: testbinaries-amd64-${{ matrix.features }}
           path: testbinaries/
@@ -157,7 +157,7 @@ jobs:
     if: ${{ inputs.cargo-fmt-check }}
     runs-on: ${{ inputs.runs-on != '' && fromJSON(inputs.runs-on) || github.event.repository.private && fromJSON('["self-hosted","linux","x64"]') || 'ubuntu-latest' }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt
