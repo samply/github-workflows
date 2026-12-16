@@ -161,9 +161,21 @@ jobs:
               exit 1
           esac
 
+          ## Emulation: QEMU only for platforms the runner cannot run natively
+          case "$RUNNER_ARCH" in
+            X64) NATIVE=linux/amd64 ;;
+            ARM64) NATIVE=linux/arm64 ;;
+            *) NATIVE="" ;;
+          esac
+          NEEDS_QEMU=false
+          for P in ${RESULT//,/ }; do
+            [[ "${P%/v*}" == "$NATIVE" ]] || NEEDS_QEMU=true
+          done
+
           echo "Resulting build_platforms is \"$RESULT\""
           echo "build_platforms=$RESULT" >> $GITHUB_ENV
           echo "registry=$PUSH_TO" >> $GITHUB_ENV
+          echo "needs_qemu=$NEEDS_QEMU" >> $GITHUB_ENV
 
       - name: Analyze repository
         run: |
@@ -202,6 +214,7 @@ jobs:
           sed -i "s,/usr/local/bin/samply,/usr/local/bin/${BINARY_NAME},g" ${BUILD_FILE}
 
       - name: Set up QEMU
+        if: env.needs_qemu == 'true'
         uses: docker/setup-qemu-action@v3
         with:
           platforms: ${{ env.build_platforms }}
