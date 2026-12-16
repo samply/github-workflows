@@ -258,7 +258,11 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Run Trivy Vulnerability Scanner
-        # A full version, as no major tag exists; its releases are immutable, so unlike @master it cannot be moved under us.
+        # EXCEPTION to samply's "major version only" rule (dependency-bump README): keep the full version here.
+        # - trivy-action publishes no major tag (no v0), so there is nothing less specific to name.
+        # - Never @master or another moving ref: in March 2026 attackers force-pushed this action's tags to
+        #   credential-stealing code (GHSA-69fq-xp46-6x23). Its releases are immutable since, so this tag cannot move.
+        # dependency-bump still keeps it current; its minimumReleaseAge gives a bad release time to be pulled.
         uses: aquasecurity/trivy-action@v0.36.0
         if: ${{ env.security-scan != 'false' }}
         with:
